@@ -2,7 +2,7 @@
 
 pragma solidity ^0.8.18;
 import {Script} from "forge-std/Script.sol";
-import {MockV3Aggregator} from "../test/mock/MockV3Aggregator.t.sol";
+import {MockV3Aggregator} from "../test/mock/MockV3Aggregator.sol";
 
 contract HelperConfig is Script {
     /*
@@ -36,6 +36,7 @@ contract HelperConfig is Script {
     }
 
     function getOrCreateAnvilEthConfig() public returns (NetworkConfig memory) {
+        // check if we already deployed the mockPriceFeed before deploying it once more.
         if(activeNetworkConfig.priceFeed != address(0)) {
             return activeNetworkConfig;
         }
